@@ -9,6 +9,10 @@
   "workspaces": [
     "packages/*"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sherryer/InlineEditor"
+  },
   "scripts": {
     "dev": "cd packages/demo && npm run dev",
     "build": "cd packages/core && npm run build",
