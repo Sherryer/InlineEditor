@@ -1,0 +1,141 @@
+/* InlineEditor 组件样式 */
+
+/* 弹窗容器 */
+.ai-beautify-popover {
+  min-width: 320px;
+  max-width: 480px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.06);
+  padding: 8px 10px;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* 弹窗内部布局 */
+.ai-beautify-popover__inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 图标 */
+.ai-beautify-popover__icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* 选中文字预览（展示在输入框上方） */
+.ai-beautify-popover__selection-preview {
+  font-size: 12px;
+  color: #6b6375;
+  line-height: 1.5;
+  padding: 0 4px 6px 4px;
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 6px;
+  /*white-space: nowrap;*/
+  overflow: hidden;
+  /*text-overflow: ellipsis;*/
+  max-width: 100%;
+  font-style: italic;
+}
+
+/* 输入框 */
+.ai-beautify-popover__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1f2937;
+  background: transparent;
+  padding: 4px 0;
+  min-width: 0;
+}
+
+.ai-beautify-popover__input::placeholder {
+  color: #9ca3af;
+}
+
+.ai-beautify-popover__input:disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* 确认按钮 */
+.ai-beautify-popover__btn {
+  flex-shrink: 0;
+  padding: 5px 14px;
+  background: #6366f1;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 30px;
+}
+
+.ai-beautify-popover__btn:hover:not(:disabled) {
+  background: #4f46e5;
+}
+
+.ai-beautify-popover__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading 旋转动画 */
+.ai-beautify-popover__loading {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: ai-beautify-spin 0.6s linear infinite;
+}
+
+@keyframes ai-beautify-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 选区高亮层容器：统一施加透明度，消除 rect 重叠时的色差 */
+.ai-beautify-selection-group {
+  animation: ai-beautify-selection-group-in 150ms ease-out both;
+}
+
+@keyframes ai-beautify-selection-group-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.18;
+  }
+}
+
+/* 回填高亮动画（段落级） */
+@keyframes ai-beautify-highlight-keyframe {
+  0% {
+    background-color: rgba(99, 102, 241, 0.18);
+  }
+  60% {
+    background-color: rgba(99, 102, 241, 0.10);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.ai-beautify-highlight {
+  animation: ai-beautify-highlight-keyframe 800ms ease-out;
+  border-radius: 3px;
+}

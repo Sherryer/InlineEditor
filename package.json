@@ -1,0 +1,22 @@
+{
+  "name": "inline-editor",
+  "version": "0.1.0",
+  "description": "选中文字 → 指令输入 → 内容回填 的内联编辑交互组件，支持纯文本与 Markdown",
+  "keywords": ["inline-editor", "react", "markdown", "text-selection", "ai"],
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "cd packages/demo && npm run dev",
+    "build": "cd packages/core && npm run build",
+    "build:demo": "cd packages/demo && npm run build",
+    "type-check": "cd packages/core && npm run type-check",
+    "publish": "npm run build && cd packages/core && npm publish"
+  },
+  "devDependencies": {
+    "vite-plugin-tsconfig-paths": "^1.4.1"
+  }
+}
