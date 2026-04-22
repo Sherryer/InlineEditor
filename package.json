@@ -2,17 +2,19 @@
   "name": "inline-editor",
   "version": "0.1.0",
   "description": "选中文字 → 指令输入 → 内容回填 的内联编辑交互组件，支持纯文本与 Markdown",
-  "keywords": ["inline-editor", "react", "markdown", "text-selection", "ai"],
+  "keywords": [
+    "inline-editor",
+    "react",
+    "markdown",
+    "text-selection",
+    "ai"
+  ],
   "license": "MIT",
   "type": "module",
   "private": true,
   "workspaces": [
     "packages/*"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Sherryer/InlineEditor"
-  },
   "scripts": {
     "dev": "cd packages/demo && npm run dev",
     "build": "cd packages/core && npm run build",
